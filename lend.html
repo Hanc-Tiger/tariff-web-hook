@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Тарифный ИИ — Подбор за 1 минуту</title>
+    <meta name="description" content="Опишите, что вам нужно — и мы подберём лучший тариф от МТС, Билайн, Мегафон и Tele2. Бесплатно и без спама.">
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #1f2937;
+        background: #f9fafb;
+    }
+    .container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        color: #1e40af;
+    }
+    .subtitle {
+        font-size: 1.1rem;
+        color: #4b5563;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+    }
+    textarea, input {
+        width: 100%;
+        padding: 0.875rem;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+    }
+    textarea:focus, input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    .btn {
+        width: 100%;
+        padding: 0.875rem;
+        background: #1d4ed8;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn:hover {
+        background: #1e40af;
+    }
+    .disclaimer {
+        margin-top: 1.5rem;
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-align: center;
+    }
+    .result {
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 10px;
+        text-align: center;
+    }
+    .success {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+    .error {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+    footer {
+        text-align: center;
+        margin-top: 2rem;
+        color: #9ca3af;
+        font-size: 0.875rem;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <header>
+        <h1>🤖 Тарифный ИИ</h1>
+        <p class="subtitle">Опишите, что вам нужно — и мы подберём лучший тариф от МТС, Билайн, Мегафон и Tele2. Бесплатно и без спама.</p>
+        </header>
+
+    <main class="card">
+        <form id="tariffForm">
+        <div class="form-group">
+            <label for="query">Ваш запрос</label>
+            <textarea 
+            id="query" 
+            name="query" 
+            rows="4" 
+            placeholder="Пример: хочу много интернета (50+ ГБ), звонки по РФ, без роуминга, бюджет до 700 рублей"
+            required
+            ></textarea>
+        </div>
+        <div class="form-group">
+            <label for="contact">Как с вами связаться? (Telegram, email или телефон)</label>
+            <input 
+            type="text" 
+            id="contact" 
+            name="contact" 
+            placeholder="@username или email@example.com" 
+            required
+            >
+        </div>
+        <button type="submit" class="btn">Получить рекомендацию</button>
+        </form>
+
+        <div id="result"></div>
+
+        <p class="disclaimer">
+        ⏱️ Ответ придёт в течение 10 минут. Мы не используем ваши данные для спама.
+        </p>
+    </main>
+
+    <footer>
+        <p>Данные обновлены на основе открытых источников. Актуально: ноябрь 2025</p>
+    </footer>
+    </div>
+
+    <script>
+    document.getElementById('tariffForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const resultDiv = document.getElementById('result');
+        const query = form.query.value;
+        const contact = form.contact.value;
+
+      // Валидация
+        if (!query.trim() || !contact.trim()) {
+        resultDiv.innerHTML = `<div class="result error">Пожалуйста, заполните все поля.</div>`;
+        return;
+        }
+
+      // Показываем загрузку
+        resultDiv.innerHTML = `<div class="result">Отправляем запрос... 🤖</div>`;
+
+        try {
+        // === ЗАМЕНИ ЭТУ ЧАСТЬ НА СВОЙ WEBHOOK ===
+        // Вариант 1: отправка в Google Forms (бесплатно)
+        // Вариант 2: webhook на ваш сервер
+        // Вариант 3: Telegram Bot через Zapier/Integromat
+        
+        // Пример: отправка в Google Forms (замените URL)
+        const googleFormUrl = 'https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse';
+        const formData = new FormData();
+        formData.append('entry.123456789', query);      // ID поля запроса
+        formData.append('entry.987654321', contact);    // ID поля контакта
+
+        await fetch(googleFormUrl, {
+            method: 'POST',
+          mode: 'no-cors', // важно для Google Forms
+            body: formData
+        });
+
+        resultDiv.innerHTML = `
+            <div class="result success">
+            ✅ Спасибо! Мы уже подбираем для вас тариф.<br>
+            Ответ придёт в течение 10 минут на ${contact}.
+            </div>
+        `;
+        form.reset();
+        } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = `
+            <div class="result error">
+            ❌ Ошибка отправки. Попробуйте позже или напишите нам в Telegram: @ваш_бот
+            </div>
+        `;
+        }
+    });
+    </script>
+</body>
+</html>
